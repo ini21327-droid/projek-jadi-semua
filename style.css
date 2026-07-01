@@ -1,0 +1,301 @@
+/* style.css - Premium Corporate Dashboard Styling for SIM Perkebunan */
+
+/* Custom Font Import */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+/* Color Design System variables */
+:root {
+    --primary: #1c4532;
+    --primary-dark: #0f291e;
+    --primary-light: #2e6248;
+    --accent: #c5a059; /* Corporate Gold Accent */
+    --accent-hover: #b38f48;
+    --bg-main: #f8fafc;
+    --bg-card: #ffffff;
+    --bg-sidebar: #113222;
+    --border-color: #e2e8f0;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --text-white: #ffffff;
+    --sidebar-text: #94b5a2;
+    --sidebar-active-bg: #c5a059;
+    --sidebar-active-text: #113222;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.01);
+}
+
+/* Dark Mode Overrides */
+html.dark {
+    --bg-main: #0f172a;
+    --bg-card: #1e293b;
+    --bg-sidebar: #090d16;
+    --border-color: #334155;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --sidebar-text: #64748b;
+    --sidebar-active-bg: #c5a059;
+    --sidebar-active-text: #090d16;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+}
+
+/* Global Reset */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+    background: #475569;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Sidebar Collapsed Styles on Desktop */
+@media (min-width: 1024px) {
+    .sidebar-collapsed #sidebar {
+        width: 70px;
+    }
+    .sidebar-collapsed #sidebar .sidebar-text {
+        display: none;
+    }
+    .sidebar-collapsed #sidebar .sidebar-header {
+        justify-content: center;
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .sidebar-collapsed #sidebar .sidebar-header h1,
+    .sidebar-collapsed #sidebar .sidebar-header p {
+        display: none;
+    }
+    .sidebar-collapsed #sidebar .sidebar-mini-logo {
+        display: block !important;
+    }
+    .sidebar-collapsed #sidebar .sidebar-scroll a {
+        justify-content: center;
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .sidebar-collapsed #sidebar .sidebar-scroll a i {
+        margin-right: 0;
+        text-align: center;
+        width: auto;
+        font-size: 1.1rem;
+    }
+    .sidebar-collapsed #sidebar .sidebar-footer {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+    .sidebar-collapsed #sidebar .sidebar-footer button {
+        justify-content: center;
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .sidebar-collapsed #sidebar .sidebar-footer button span {
+        display: none;
+    }
+    .sidebar-collapsed #sidebar .sidebar-footer button i {
+        margin-right: 0;
+        font-size: 1rem;
+    }
+}
+
+/* Transitions */
+#sidebar {
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Premium Card Design */
+.card-premium {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.card-premium:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-3px);
+}
+
+/* Page Fade-In-Up View Transition */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.view-transition {
+    animation: fadeInUp 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Accent Borders */
+.border-accent-left {
+    border-left: 4px solid var(--accent);
+}
+
+/* Custom Table Row Styling */
+.table-row-interactive {
+    transition: background-color 0.15s ease;
+}
+
+.table-row-interactive:hover {
+    background-color: rgba(197, 160, 89, 0.05);
+}
+
+html.dark .table-row-interactive:hover {
+    background-color: rgba(197, 160, 89, 0.1);
+}
+
+/* Active Menu Style override */
+.menu-active {
+    background-color: var(--sidebar-active-bg) !important;
+    color: var(--sidebar-active-text) !important;
+    font-weight: bold;
+    box-shadow: var(--shadow-md);
+}
+
+.menu-active i {
+    color: var(--sidebar-active-text) !important;
+}
+
+/* Gold Badge */
+.badge-gold {
+    background-color: rgba(197, 160, 89, 0.15);
+    color: #b38f48;
+    border: 1px solid rgba(197, 160, 89, 0.3);
+}
+
+html.dark .badge-gold {
+    color: #e5c17d;
+    background-color: rgba(197, 160, 89, 0.2);
+}
+
+/* Toast Notifications */
+#notification-container {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 100;
+    pointer-events: none;
+}
+
+.toast-alert {
+    pointer-events: auto;
+    animation: slide-in 0.3s ease forwards;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+@keyframes slide-in {
+    0% {
+        transform: translateX(120%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Print Overrides */
+.print-only {
+    display: none !important;
+}
+
+@media print {
+    .print-only {
+        display: block !important;
+    }
+    body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        overflow: auto !important;
+        font-size: 11px !important;
+    }
+    #sidebar, 
+    #sidebar-overlay, 
+    header,
+    .fab-btn, 
+    #db-fab,
+    button, 
+    .no-print,
+    .no-print * {
+        display: none !important;
+    }
+    main,
+    #main-content {
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        position: static !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    .card-premium {
+        border: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+    }
+    .print-full-width {
+        width: 100% !important;
+    }
+    
+    /* Ensure table colors & borders print correctly */
+    table {
+        border-collapse: collapse !important;
+        width: 100% !important;
+        margin-top: 15px !important;
+    }
+    th, td {
+        border: 1px solid #94a3b8 !important;
+        padding: 6px 10px !important;
+        font-size: 10px !important;
+    }
+    th {
+        background-color: #113222 !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    tr:nth-child(even) {
+        background-color: #f8fafc !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .print-avoid-break {
+        page-break-inside: avoid !important;
+    }
+}

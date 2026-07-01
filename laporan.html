@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Redirecting...</title>
+    <script>
+        const filename = window.location.pathname.split("/").pop().replace(".html", "");
+        window.location.replace("dashboard.html#" + filename);
+    </script>
+</head>
+<body>
+    <p>Mengalihkan ke halaman dashboard...</p>
+</body>
+</html>

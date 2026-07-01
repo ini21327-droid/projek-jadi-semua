@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIM Perkebunan - Enterprise Management System</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Style CSS -->
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Inline script to enforce dark mode if saved before rendering
+        if (localStorage.getItem("theme") === "dark") {
+            document.documentElement.classList.add("dark");
+        }
+    </script>
+</head>
+
+<body class="bg-[#f8fafc] dark:bg-[#0f172a] text-gray-800 dark:text-gray-100 font-sans flex h-screen overflow-hidden transition-colors duration-300">
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 w-[260px] bg-[#113222] dark:bg-[#090d16] text-white flex flex-col h-full flex-shrink-0 z-40 transform -translate-x-full lg:translate-x-0 shadow-lg select-none">
+        
+        <!-- Sidebar Brand / Logo -->
+        <div class="px-6 pt-8 pb-6 flex items-center justify-between sidebar-header border-b border-[#1c4532] dark:border-slate-800">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-[#c5a059] text-[#113222] rounded-xl flex items-center justify-center text-xl font-bold shadow-inner">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <div>
+                    <h1 class="text-md font-bold leading-tight font-display tracking-tight text-white sidebar-text">SIM Perkebunan</h1>
+                    <p class="text-[9px] text-[#c5a059] font-mono tracking-widest uppercase mt-0.5 sidebar-text">Enterprise Admin</p>
+                </div>
+            </div>
+            <!-- Mobile Close Button -->
+            <button onclick="toggleSidebar()" class="lg:hidden text-[#94b5a2] hover:text-white focus:outline-none p-1.5 sidebar-header-close">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- Sidebar Menu Links (Loaded dynamically depending on user role) -->
+        <nav id="sidebar-nav" class="px-4 py-6 space-y-1 sidebar-scroll flex-1 overflow-y-auto">
+            <!-- Dynamic menu options injected here -->
+        </nav>
+
+        <!-- Sidebar Footer Actions (Collapse & Logout) -->
+        <div class="px-4 py-4 border-t border-[#1c4532] dark:border-slate-800 space-y-2 sidebar-footer">
+            <button onclick="toggleSidebarSize()" class="hidden lg:flex w-full items-center px-4 py-2.5 text-xs font-semibold text-[#94b5a2] hover:text-white rounded-xl hover:bg-[#1a3f2d] dark:hover:bg-slate-800 transition-all gap-3">
+                <i class="fa-solid fa-angles-left w-5 text-sm" id="collapse-icon"></i>
+                <span>Perkecil Menu</span>
+            </button>
+            <button onclick="logout()" class="w-full flex items-center px-4 py-2.5 text-xs font-bold text-rose-300 hover:text-rose-100 rounded-xl hover:bg-rose-950/20 dark:hover:bg-rose-950/10 transition-all gap-3">
+                <i class="fa-solid fa-arrow-right-from-bracket w-5 text-sm"></i>
+                <span>Keluar</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Sidebar Mobile Backdrop Overlay -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 flex flex-col h-screen overflow-hidden">
+        
+        <!-- HEADER NAVBAR -->
+        <header class="h-[72px] bg-white dark:bg-[#1e293b] flex items-center justify-between px-4 lg:px-8 border-b border-slate-100 dark:border-slate-800 flex-shrink-0 relative z-10 transition-colors duration-300">
+            <div class="flex items-center gap-2">
+                <!-- Sidebar Toggle Button (Mobile/Desktop) -->
+                <button onclick="toggleSidebarOrSize()" class="text-[#113222] dark:text-[#c5a059] hover:text-emerald-800 dark:hover:text-amber-500 focus:outline-none p-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-all" aria-label="Toggle Navigation">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+                <div id="page-title" class="text-[#113222] dark:text-[#c5a059] text-sm sm:text-base md:text-lg font-bold tracking-tight font-display ml-2">Dashboard Overview</div>
+            </div>
+
+            <!-- Navbar Right items (Theme toggle, notifications, profile) -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <!-- Theme Toggle Button (Light/Dark Mode) -->
+                <button onclick="toggleTheme()" class="text-gray-400 dark:text-slate-400 hover:text-gray-600 dark:hover:text-slate-200 p-2.5 rounded-full hover:bg-gray-50 dark:hover:bg-slate-800 transition-all" aria-label="Toggle Theme">
+                    <i id="theme-icon" class="fa-solid fa-moon"></i>
+                </button>
+                
+                <!-- Notif Bell -->
+                <button onclick="showAlertToast('info', 'Notifikasi: Tidak ada pemberitahuan baru hari ini.')" class="text-gray-400 dark:text-slate-400 hover:text-gray-600 dark:hover:text-slate-200 p-2.5 rounded-full hover:bg-gray-50 dark:hover:bg-slate-800 transition-all relative">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="absolute top-2 right-2 w-2 h-2 bg-amber-500 rounded-full"></span>
+                </button>
+                
+                <div class="w-px h-6 bg-gray-200 dark:border-slate-700"></div>
+                
+                <!-- Profile Avatar & Details -->
+                <a href="#profil" class="flex items-center gap-3 hover:opacity-85 transition-opacity">
+                    <div class="text-right hidden sm:block">
+                        <div class="text-xs font-bold text-gray-800 dark:text-slate-100 leading-tight profile-user-name">User Name</div>
+                        <div class="text-[9px] text-[#c5a059] font-bold tracking-wider profile-user-title uppercase mt-0.5">Role Title</div>
+                    </div>
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-[#c5a059]/10 border border-[#c5a059]/30 overflow-hidden flex items-center justify-center font-bold text-emerald-800 dark:text-[#c5a059] shadow-sm">
+                        <img src="assets/login_plantation.png" onerror="this.src='https://ui-avatars.com/api/?name=SIM&background=113222&color=fff'" alt="Avatar" class="profile-user-avatar w-full h-full object-cover">
+                    </div>
+                </a>
+            </div>
+        </header>
+
+        <!-- VIEW VIEWPORT (Dynamic page contents will be injected here) -->
+        <div id="main-content" class="flex-1 overflow-y-auto p-4 sm:p-8 space-y-6 relative">
+            <!-- Dynamic view HTML templates will load here -->
+        </div>
+    </main>
+
+    <!-- GENERIC DIALOG MODAL FRAME -->
+    <div id="modal-container" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 items-center justify-center hidden p-4">
+        <!-- Forms, dynamic popup details get appended inside here -->
+    </div>
+
+    <!-- FLOATING TOAST NOTIFICATION CONTAINER -->
+    <div id="notification-container" class="flex flex-col gap-3 select-none">
+        <!-- Toast elements loaded dynamically here -->
+    </div>
+
+    <!-- CORE SCRIPT -->
+    <script src="script.js"></script>
+</body>
+
+</html>
